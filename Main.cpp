@@ -262,7 +262,7 @@ void searchByDate(vector<Expense>&expenses){
 
 
 //FUNCTION FOR SORTING EXPENSES
-void sortingExpenses(vector<Expense>expenses){
+void sortExpenses(vector<Expense>expenses){
     int choice;
     cout<<"\n====SORT EXPENSES===="<<endl;
     cout<<"1.Sort Amount(Ascending)"<<endl;
@@ -271,7 +271,7 @@ void sortingExpenses(vector<Expense>expenses){
     cout<<"Enter your choice: ";
     cin>>choice;
 
-    for(int 1=0;i<expenses.size()-1;i++){
+    for(int i=0;i<expenses.size()-1;i++){
         for(int j=0;j<expenses.size()-i-1;j++){
             if(choice ==1 && expenses[j].amount > expenses[j + 1].amount){
                 Expense temp = expenses[j];
@@ -301,6 +301,66 @@ void sortingExpenses(vector<Expense>expenses){
         cout<<"\nInvalid Choice.Try Again!"<<endl;
     }
 }
+
+void expenseReport(vector<Expense>&expenses){
+    if(expenses.size() == 0){
+        cout<<"\nNo expenses available for reporting!"<<endl;
+    }
+    double total = 0;
+    double highest = expenses[0].amount;
+    double lowest = expenses[0].amount;
+
+    for(int i = 0;i<expenses.size();i++){
+        total = total + expenses[i].amount;
+        if(expenses[i].amount > highest){
+            highest = expenses[i].amount;
+        }
+        if(expenses[i].amount < lowest){
+            lowest = expenses[i].amount;
+        }
+    }
+    double average = total/expenses.size();
+
+    cout<<"\n---------EXPENSE REPORT------------"<<endl;
+    cout<<"Total Expenses: "<<total<<endl;
+    cout<<"Average Expenses: "<<average<<endl;
+    cout<<"Highest Expenses: "<<highest<<endl;
+    cout<<"Lowest Expenses: "<<lowest<<endl;
+}
+
+double budget = 0;
+void setBudget(double &budget){
+    cout<<"Enter your spending budget: ";
+    cin>>budget;
+
+    if(budget <= 0){
+        cout<<"Invalid valid! Enter amount greater than zero."<<endl;
+        budget = 0;
+    }else{
+        cout<<"Budget set successfully!"<<endl;
+    }
+}
+//function to check spending
+void checkBudget(vector<Expense>expenses, double budget){
+    if(budget <=0){
+        cout<<"\nPlease set your budget first!"<<endl;
+    }
+    double total = 0;
+    for(int i = 0;i<expenses.size();i++){
+        total = total + expenses[i].amount;
+
+    }
+    cout<<"\n---------THE BUDGET REPORT-------"<<endl;
+    cout<<"Your Budget: "<<budget<<endl;
+    cout<<"Total Spending: "<<total<<endl;
+    if(total > budget){
+        cout<<"WARNING: You have exceeded your budget!"<<endl;
+        cout<<"Amount exceeded: "<<total - budget<<endl;
+    } else
+    {
+        cout<<"Remaining Budget: "<<budget - total<<endl;
+    }
+}
 //MAIN FUNCTION
 int main(){
    // vector<Expense> expenses;
@@ -319,8 +379,11 @@ int main(){
         cout<<"8. Search Expense By ID"<<endl;
         cout<<"9. Search Expense By Category"<<endl;
         cout<<"10. Search Expense By Date"<<endl;
-        cout<<"11. Sort Expenses"<<endl;
-        cout<<"12. Exit"<<endl;
+        cout<<"11. Sort Expenses"<<endl; 
+        cout<<"12. Expense Statistics and Report"<<endl;
+        cout<<"13. Set Budget"<<endl; 
+        cout<<"14. Check Budget"<<endl;
+        cout<<"15. Exit"<<endl;
         cout<<"Enter Your Choice: "<<endl;
         cin>>choice;
 
@@ -347,13 +410,19 @@ int main(){
             break;
             case 11: sortExpenses(expenses);
             break;
-            case 12: cout<<"Exiting Expense Tracker..."<<endl;
+            case 12: expenseReport(expenses);
+            break;
+            case 13: setBudget(budget);
+            break;
+            case 14: checkBudget(expenses, budget);
+            break;
+            case 15: cout<<"Exiting Expense Tracker..."<<endl;
             break;
             default:cout<<"Invalid choice!"<<endl; 
             
 
         }
-     }while(choice !=12);
+     }while(choice !=13);
     
     return 0;
 }
