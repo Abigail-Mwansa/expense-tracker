@@ -361,11 +361,41 @@ void checkBudget(vector<Expense>expenses, double budget){
         cout<<"Remaining Budget: "<<budget - total<<endl;
     }
 }
+//function to save the budget to a file
+void saveBudget(double budget){
+    ofstream file("budget.txt");
+
+    if(file.is_open()){
+       file<<budget;
+       file.close();
+
+       cout<<"\nBudget Saved Successfully!"<<endl;
+    }
+    else{
+        cout<<"\nUnable to save budget!"<<endl;
+    }
+}
+//Function for retrieving the saved budget
+void loadBudget(double& budget){
+    ifstream file("budget.txt");
+    if(file.is_open()){
+        file>>budget;
+        file.close();
+
+        cout<<"\nBudget Loaded Successfully!"<<endl;
+    }
+    else{
+        budget = 0;
+    }
+}
+
 //MAIN FUNCTION
 int main(){
    // vector<Expense> expenses;
     cout<<"=====EXPENSE TRACKER===== "<<endl;
     vector<Expense> expenses;
+    loadExpenses(expenses);
+    loadBudget(budget);
     int choice;
      do{
         cout<<"\n====EXPENSE TRACKER===="<<endl;
@@ -407,22 +437,25 @@ int main(){
             case 9: searchByDate(expenses);
             break;
             case 10: saveExpenses(expenses);
+                     saveBudget(budget);
             break;
             case 11: sortExpenses(expenses);
             break;
             case 12: expenseReport(expenses);
             break;
             case 13: setBudget(budget);
+                     saveBudget(budget);
+            case 14: saveBudget(budget);
             break;
-            case 14: checkBudget(expenses, budget);
+            case 15: checkBudget(expenses, budget);
             break;
-            case 15: cout<<"Exiting Expense Tracker..."<<endl;
+            case 16: cout<<"Exiting Expense Tracker..."<<endl;
             break;
             default:cout<<"Invalid choice!"<<endl; 
             
 
         }
-     }while(choice !=13);
+     }while(choice !=16);
     
     return 0;
 }
