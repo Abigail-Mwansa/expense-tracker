@@ -388,6 +388,36 @@ void loadBudget(double& budget){
         budget = 0;
     }
 }
+void monthlyExpenseReport(vector<Expense>&expenses){
+    string searchMonth;
+    double total = 0;
+    int count = 0;
+
+    cout<<"\nEnter month(YYYY-MM): ";
+    cin>>searchMonth;
+
+    for(int i = 0; i<expenses.size();i++){
+        if(expenses[i].date.substr(0, 7) == searchMonth){
+            total += expenses[i].amount;
+            count++;
+
+            cout<<"\nDescription: "<<expenses[i].description;
+            cout<<"\nAmount: "<<expenses[i].amount;
+            cout<<"\nCategory: "<<expenses[i].category;
+            cout<<"\nDate: "<<expenses[i].date;
+        }
+    }
+    if(count == 0){
+        cout<<"\nNo expenses found for this month."<<endl;
+    }
+    else
+    {
+        cout<<"\n--------MONTHLY EXPENSE REPORT-----";
+        cout<<"\nMonth: "<<searchMonth;
+        cout<<"\nNumber of expenses: "<<count;
+        cout<<"\nTotal Monthly spending: "<<total<<endl;
+    }
+}
 
 //MAIN FUNCTION
 int main(){
@@ -413,7 +443,8 @@ int main(){
         cout<<"12. Expense Statistics and Report"<<endl;
         cout<<"13. Set Budget"<<endl; 
         cout<<"14. Check Budget"<<endl;
-        cout<<"15. Exit"<<endl;
+        cout<<"15. Monthly Expense Report"<<endl;
+        cout<<"16. Exit"<<endl;
         cout<<"Enter Your Choice: "<<endl;
         cin>>choice;
 
@@ -436,26 +467,28 @@ int main(){
             break;
             case 9: searchByDate(expenses);
             break;
-            case 10: saveExpenses(expenses);
+            case 10: sortExpenses(expenses);
+            break;
+            case 11: expenseReport(expenses);
+            break;
+            case 12: setBudget(budget);
+                    /* saveBudget(budget);
+            break;*/
+            case 13: saveBudget(budget);
+            break;
+            case 14: checkBudget(expenses, budget);
+            break;
+            case 15: monthlyExpenseReport(expenses);
+            break;
+            case 16: saveExpenses(expenses);
                      saveBudget(budget);
-            break;
-            case 11: sortExpenses(expenses);
-            break;
-            case 12: expenseReport(expenses);
-            break;
-            case 13: setBudget(budget);
-                     saveBudget(budget);
-            case 14: saveBudget(budget);
-            break;
-            case 15: checkBudget(expenses, budget);
-            break;
-            case 16: cout<<"Exiting Expense Tracker..."<<endl;
+            case 17: cout<<"Exiting Expense Tracker..."<<endl;
             break;
             default:cout<<"Invalid choice!"<<endl; 
             
 
         }
-     }while(choice !=16);
+     }while(choice !=17);
     
     return 0;
 }
